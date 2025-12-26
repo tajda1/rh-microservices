@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "Payroll Service API",
+    "description": "Collection de tests pour le microservice Payroll",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "health"]
+        }
+      }
+    },
+    {
+      "name": "Calculer Paie",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeId\": 1,\n  \"mois\": 1,\n  \"annee\": 2024\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/paie/calculer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "calculer"]
+        }
+      }
+    },
+    {
+      "name": "Générer Fiche Paie (Employé)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/generer/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "generer", "1"]
+        }
+      }
+    },
+    {
+      "name": "Générer Toutes Fiches (Synchrone)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/generer-tous",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "generer-tous"]
+        }
+      }
+    },
+    {
+      "name": "Générer Toutes Fiches (Batch)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/generer-tous-batch",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "generer-tous-batch"]
+        }
+      }
+    },
+    {
+      "name": "Get Fiche Paie by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "1"]
+        }
+      }
+    },
+    {
+      "name": "Get Fiches by Employee",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/employee/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "employee", "1"]
+        }
+      }
+    },
+    {
+      "name": "Get Fiches by Period",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/mois/1/annee/2024",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "mois", "1", "annee", "2024"]
+        }
+      }
+    },
+    {
+      "name": "Valider Fiche Paie",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/1/valider",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "1", "valider"]
+        }
+      }
+    },
+    {
+      "name": "Marquer Payée",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/1/payer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "1", "payer"]
+        }
+      }
+    },
+    {
+      "name": "Supprimer Fiche Paie",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/paie/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "paie", "1"]
+        }
+      }
+    }
+  ]
+}

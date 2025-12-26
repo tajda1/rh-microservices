@@ -1,0 +1,106 @@
+### Test Employee Service Endpoints
+### Base URL
+@baseUrl = http://localhost:8081/api/employees
+
+### 1. Créer un employé
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "matricule": "EMP001",
+  "firstName": "Mohamed",
+  "lastName": "Lachhab",
+  "email": "mohamed.lachhab@emsi-edu.ma",
+  "phone": "+212 6 12 34 56 78",
+  "dateNaissance": "1990-05-15",
+  "imageUrl": "https://ui-avatars.com/api/?name=Mohamed+Lachhab&background=random&size=150",
+  "departmentId": 1,
+  "role": "Manager",
+  "statut": "Actif",
+  "hireDate": "2020-01-15",
+  "salary": 55000
+}
+
+### 2. Lister tous les employés
+GET {{baseUrl}}
+
+### 3. Obtenir un employé par ID
+GET {{baseUrl}}/1
+
+### 4. Modifier un employé
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "matricule": "EMP001",
+  "firstName": "Mohamed",
+  "lastName": "Lachhab",
+  "email": "mohamed.lachhab@emsi-edu.ma",
+  "phone": "+212 6 12 34 56 78",
+  "dateNaissance": "1990-05-15",
+  "imageUrl": "https://ui-avatars.com/api/?name=Mohamed+Lachhab&background=random&size=150",
+  "departmentId": 2,
+  "role": "Directeur",
+  "statut": "Actif",
+  "hireDate": "2020-01-15",
+  "salary": 65000
+}
+
+### 5. Rechercher un employé
+GET {{baseUrl}}/search?q=Mohamed
+
+### 6. Rechercher par matricule
+GET {{baseUrl}}/search?q=EMP001
+
+### 7. Filtrer par département
+GET {{baseUrl}}/department/1
+
+### 8. Filtrer par statut
+GET {{baseUrl}}/statut/Actif
+
+### 9. Créer un deuxième employé
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "matricule": "EMP002",
+  "firstName": "Sarah",
+  "lastName": "Benali",
+  "email": "sarah.benali@example.com",
+  "phone": "+212 6 98 76 54 32",
+  "dateNaissance": "1992-08-20",
+  "imageUrl": "https://ui-avatars.com/api/?name=Sarah+Benali&background=random&size=150",
+  "departmentId": 1,
+  "role": "Employé",
+  "statut": "Actif",
+  "hireDate": "2021-03-10",
+  "salary": 45000
+}
+
+### 10. Créer un employé en congé
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "matricule": "EMP003",
+  "firstName": "Ahmed",
+  "lastName": "Alami",
+  "email": "ahmed.alami@example.com",
+  "phone": "+212 6 11 22 33 44",
+  "dateNaissance": "1988-12-05",
+  "imageUrl": "https://ui-avatars.com/api/?name=Ahmed+Alami&background=random&size=150",
+  "departmentId": 2,
+  "role": "Chef d'Équipe",
+  "statut": "Congé",
+  "hireDate": "2019-06-01",
+  "salary": 50000
+}
+
+### 11. Filtrer les employés en congé
+GET {{baseUrl}}/statut/Congé
+
+### 12. Supprimer un employé
+DELETE {{baseUrl}}/3
+
+### 13. Vérifier la suppression
+GET {{baseUrl}}/3

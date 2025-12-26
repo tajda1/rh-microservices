@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS leave_requests (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    employee_name VARCHAR(255),
+    leave_type VARCHAR(50) NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    duration INT,
+    reason VARCHAR(500),
+    status VARCHAR(20) NOT NULL DEFAULT 'EN_ATTENTE',
+    hr_comment VARCHAR(500),
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME,
+    approved_at DATETIME,
+    created_by VARCHAR(100),
+    modified_by VARCHAR(100),
+    INDEX idx_employee_id (employee_id),
+    INDEX idx_status (status),
+    INDEX idx_start_date (start_date),
+    INDEX idx_end_date (end_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

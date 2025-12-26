@@ -1,0 +1,98 @@
+spring:
+  application:
+    name: payroll-service
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    config:
+      fail-fast: false
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  batch:
+    job:
+      enabled: true
+    jdbc:
+      initialize-schema: always
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# Configuration Resilience4j
+resilience4j:
+  circuitbreaker:
+    instances:
+      employeeService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 10s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+      leaveService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 10s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+
+# Configuration Feign
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: full
+
+# Configuration Payroll
+app:
+  payroll:
+    batch:
+      cron: "0 0 1 * * ?" # Premier jour de chaque mois à minuit
+    cnss-rate: 0.0448
+    amo-rate: 0.0226
+    ir-bareme-1: 30000
+    ir-bareme-2: 50000
+    ir-bareme-3: 60000
+    ir-bareme-4: 80000
+    ir-bareme-5: 180000
+    ir-taux-1: 0.00
+    ir-taux-2: 0.10
+    ir-taux-3: 0.20
+    ir-taux-4: 0.30
+    ir-taux-5: 0.34
+    ir-taux-6: 0.38
+
+logging:
+  level:
+    com.rh.payroll_service: DEBUG
+    org.springframework.batch: INFO
+    org.springframework.cloud.openfeign: DEBUG
